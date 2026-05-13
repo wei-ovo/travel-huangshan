@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毕业旅行规划 —— 黄山·徽州·婺源·周边</title>
+<style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #f4f2ee;
+  --surface: #ffffff;
+  --surface-alt: #faf9f7;
+  --text: #1a1a1a;
+  --text-secondary: #5a5a5a;
+  --text-muted: #8a8a8a;
+  --accent: #2c5f2d;
+  --accent-light: #e8f0e8;
+  --accent-warm: #b85c38;
+  --accent-warm-light: #fdf0e8;
+  --border: #e5e2dd;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 36px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.05);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --sidebar-w: 260px;
+  --header-h: 60px;
+  --transition: 0.2s ease;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 80px; font-size: 15px; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c5c0b8; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
+
+/* ===== Top Header ===== */
+.top-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--header-h);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 24px;
+  gap: 16px;
+}
+.menu-toggle {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  width: 36px; height: 36px;
+  flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+}
+.menu-toggle span {
+  display: block; width: 20px; height: 2px;
+  background: var(--text); border-radius: 2px;
+  transition: var(--transition);
+}
+.top-header h1 {
+  font-size: 1.05rem; font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.top-header h1 .accent { color: var(--accent); }
+.header-meta {
+  margin-left: auto; font-size: 0.78rem; color: var(--text-muted);
+  white-space: nowrap;
+}
+.header-meta span { margin-left: 12px; }
+.header-meta .dot::before { content: "\00B7"; margin-right: 12px; color: var(--border); }
+
+/* ===== Sidebar ===== */
+.sidebar {
+  position: fixed; top: var(--header-h); left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  z-index: 90;
+  padding: 16px 0;
+  transition: transform 0.3s ease;
+}
+.sidebar-section { margin-bottom: 2px; }
+.sidebar-heading {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 20px;
+  font-size: 0.82rem; font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  transition: var(--transition);
+  border: none; background: none; width: 100%; text-align: left;
+}
+.sidebar-heading:hover { background: var(--surface-alt); color: var(--text); }
+.sidebar-heading .chevron {
+  margin-left: auto;
+  width: 16px; height: 16px;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+.sidebar-heading.collapsed .chevron { transform: rotate(-90deg); }
+.sidebar-heading .icon { font-size: 1rem; flex-shrink: 0; }
+.sidebar-links {
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.2s ease;
+}
+.sidebar-links.hidden { max-height: 0 !important; opacity: 0; pointer-events: none; }
+.sidebar-links a {
+  display: block;
+  padding: 5px 20px 5px 44px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: var(--transition);
+  border-left: 2px solid transparent;
+}
+.sidebar-links a:hover {
+  color: var(--text);
+  background: var(--surface-alt);
+  border-left-color: var(--accent);
+}
+.sidebar-links a.active {
+  color: var(--accent);
+  background: var(--accent-light);
+  border-left-color: var(--accent);
+  font-weight: 500;
+}
+
+/* ===== Overlay ===== */
+.sidebar-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(2px);
+}
+
+/* ===== Main Content ===== */
+.main {
+  margin-left: var(--sidebar-w);
+  margin-top: var(--header-h);
+  padding: 28px 36px 80px;
+  max-width: 960px;
+  min-height: calc(100vh - var(--header-h));
+}
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 32px;
+  height: 320px;
+}
+.hero img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.75);
+}
+.hero-content {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 32px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  color: #fff;
+}
+.hero-content h2 {
+  font-size: 1.8rem; font-weight: 800;
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+.hero-content p {
+  font-size: 0.92rem; opacity: 0.9;
+  line-height: 1.5;
+}
+.hero-tags { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.hero-tags .tag {
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(4px);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* ===== Section ===== */
+.section {
+  margin-bottom: 32px;
+}
+.section-title {
+  font-size: 1.35rem; font-weight: 700;
+  color: var(--text);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent);
+  display: flex; align-items: center; gap: 10px;
+}
+.section-title .icon { font-size: 1.2rem; }
+.subsection { margin-bottom: 24px; }
+.subsection-title {
+  font-size: 1.1rem; font-weight: 600;
+  color: var(--text);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.subsection-title .icon { font-size: 1rem; }
+.day-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.95rem; font-weight: 600;
+  color: var(--accent);
+  margin: 16px 0 8px;
+  padding: 4px 0;
+}
+
+/* ===== Cards ===== */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  padding: 20px;
+  margin-bottom: 16px;
+  transition: box-shadow var(--transition);
+}
+.card:hover { box-shadow: var(--shadow-md); }
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.card-img {
+  width: 100%; height: 160px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  background: var(--surface-alt);
+}
+.card h3 {
+  font-size: 1rem; font-weight: 600;
+  margin-bottom: 6px;
+}
+.card .meta {
+  font-size: 0.8rem; color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.card p {
+  font-size: 0.88rem; color: var(--text-secondary);
+  line-height: 1.6;
+}
+.card .info-row {
+  display: flex; gap: 16px; margin-top: 10px;
+  font-size: 0.8rem;
+}
+.card .info-row .item {
+  display: flex; align-items: center; gap: 4px;
+  color: var(--text-muted);
+}
+.card .info-row .item strong { color: var(--text-secondary); }
+
+/* ===== Scenic Hero Card ===== */
+.scenic-card {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 20px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  padding: 20px;
+  margin-bottom: 16px;
+  transition: box-shadow var(--transition);
+}
+.scenic-card:hover { box-shadow: var(--shadow-md); }
+.scenic-card img {
+  width: 100%; height: 140px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+.scenic-card .content h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+.scenic-card .content .desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px; }
+.scenic-card .content .highlights { font-size: 0.82rem; color: var(--text-muted); }
+.scenic-card .content .highlights strong { color: var(--text-secondary); }
+.scenic-card .content .tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.scenic-card .content .tags .tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  background: var(--accent-light);
+  color: var(--accent);
+}
+.scenic-card .content .tags .tag.warm {
+  background: var(--accent-warm-light);
+  color: var(--accent-warm);
+}
+
+/* ===== Tables ===== */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+thead { background: var(--surface-alt); }
+th {
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--surface-alt); }
+tbody tr.highlight { background: var(--accent-light); }
+td .badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.badge.green { background: #e6f4e6; color: #2c5f2d; }
+.badge.orange { background: #fdf0e0; color: #b85c38; }
+.badge.blue { background: #e8f0f8; color: #2a5a8c; }
+.badge.red { background: #fde8e8; color: #c0392b; }
+td strong { color: var(--accent); }
+
+/* ===== Checklist ===== */
+.checklist { list-style: none; }
+.checklist li {
+  position: relative;
+  padding: 6px 0 6px 24px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+.checklist li::before {
+  content: "\2610";
+  position: absolute; left: 0;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+/* ===== Tips Box ===== */
+.tip-box {
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 14px 18px;
+  margin: 12px 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.tip-box.warm {
+  background: var(--accent-warm-light);
+  border-left-color: var(--accent-warm);
+}
+.tip-box p { margin-bottom: 4px; }
+.tip-box p:last-child { margin-bottom: 0; }
+.tip-box strong { color: var(--text); }
+
+/* ===== Code / Diagram ===== */
+.diagram {
+  background: #1a1a1a;
+  color: #c8e6c9;
+  border-radius: var(--radius);
+  padding: 20px;
+  font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+  font-size: 0.82rem;
+  line-height: 1.8;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+/* ===== Route Diagram ===== */
+.route-step {
+  display: flex; gap: 16px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+.route-step .time {
+  min-width: 80px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding-top: 2px;
+}
+.route-step .content {
+  flex: 1;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.route-step .content strong { color: var(--text); }
+
+/* ===== Price Tags ===== */
+.price { font-weight: 700; color: var(--accent-warm); }
+.price-range { color: var(--text-secondary); }
+
+/* ===== Stars ===== */
+.stars { color: #e8a838; font-size: 0.85rem; letter-spacing: 1px; }
+
+/* ===== Footer ===== */
+.footer {
+  margin-top: 48px;
+  padding: 24px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+.footer .wish {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+/* ===== Collapsible ===== */
+.collapsible-trigger {
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  width: 100%;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: var(--transition);
+}
+.collapsible-trigger:hover { border-color: var(--accent); }
+.collapsible-trigger .arrow {
+  transition: transform 0.2s ease;
+  font-size: 0.7rem;
+}
+.collapsible-trigger.open .arrow { transform: rotate(90deg); }
+.collapsible-content {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.3s ease;
+}
+.collapsible-content.open { max-height: 2000px; }
+.collapsible-inner { padding: 12px 0; }
+
+/* ===== Comparison Cards ===== */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.comparison-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 20px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.comparison-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.comparison-card.featured {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+.comparison-card .plan-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.comparison-card .plan-days {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.comparison-card .plan-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-warm);
+  margin: 8px 0;
+}
+.comparison-card .plan-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .menu-toggle { display: flex; }
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay.open { display: block; }
+  .main { margin-left: 0; padding: 20px 16px 60px; }
+  .scenic-card { grid-template-columns: 1fr; }
+  .scenic-card img { height: 180px; }
+  .hero { height: 240px; }
+  .hero-content h2 { font-size: 1.4rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .comparison-grid { grid-template-columns: 1fr; }
+  .header-meta { display: none; }
+}
+@media (max-width: 480px) {
+  html { font-size: 14px; }
+  .hero { height: 200px; }
+  .hero-content { padding: 20px; }
+  .hero-content h2 { font-size: 1.2rem; }
+  .card { padding: 16px; }
+  .scenic-card { padding: 16px; }
+}
+
+/* ===== Print ===== */
+@media print {
+  .sidebar, .top-header, .menu-toggle { display: none !important; }
+  .main { margin: 0; padding: 20px; }
+  .card, .scenic-card, .table-wrap { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Top Header ===== -->
+<header class="top-header">
+  <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <h1>毕业旅行规划 <span class="accent">黄山·徽州·婺源</span></h1>
+  <div class="header-meta">
+    <span>北京出发</span>
+    <span class="dot">轻松休闲 · 慢节奏 · 深度游</span>
+    <span class="dot">8 / 10 / 12 天方案</span>
+  </div>
+</header>
+
+<!-- ===== Sidebar ===== -->
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-section">
+    <button class="sidebar-heading" onclick="toggleSection(this)">
+      <span class="icon">📋</span> 概览
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="sidebar-links">
+      <a href="#overview">景点简介</a>
+      <a href="#plans">方案对比</a>
+      <a href="#luggage">行李策略</a>
+    </div>
+  </div>
+  <div class="sidebar-section">
+    <button class="sidebar-heading" onclick="toggleSection(this)">
+      <span class="icon">🗺️</span> 三种方案
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="sidebar-links">
+      <a href="#plan1">8天轻松版</a>
+      <a href="#plan2">10天经典版</a>
+      <a href="#plan3">12天深度版</a>
+    </div>
+  </div>
+  <div class="sidebar-section">
+    <button class="sidebar-heading" onclick="toggleSection(this)">
+      <span class="icon">🏨</span> 住宿推荐
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="sidebar-links">
+      <a href="#hotel-xixinan">西溪南</a>
+      <a href="#hotel-tangkou">汤口镇</a>
+      <a href="#hotel-hongcun">宏村</a>
+      <a href="#hotel-wuyuan">篁岭/婺源</a>
+      <a href="#hotel-jdz">景德镇</a>
+      <a href="#hotel-top">黄山山顶</a>
+      <a href="#hotel-sanqing">三清山</a>
+    </div>
+  </div>
+  <div class="sidebar-section">
+    <button class="sidebar-heading" onclick="toggleSection(this)">
+      <span class="icon">🌤️</span> 天气与行李
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="sidebar-links">
+      <a href="#weather">天气与穿衣</a>
+      <a href="#checklist">行李清单</a>
+    </div>
+  </div>
+  <div class="sidebar-section">
+    <button class="sidebar-heading" onclick="toggleSection(this)">
+      <span class="icon">💰</span> 预算与贴士
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="sidebar-links">
+      <a href="#budget">预算参考</a>
+      <a href="#tips">实用贴士</a>
+      <a href="#emergency">应急预案</a>
+      <a href="#contacts">联系方式</a>
+      <a href="#highlights">亮点总结</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Main Content ===== -->
+<main class="main">
+
+<!-- Hero -->
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1545893835-abaa50cbe628?w=1200&h=400&fit=crop" alt="黄山云海" loading="eager">
+  <div class="hero-content">
+    <h2>毕业旅行规划 —— 黄山·徽州·婺源·周边</h2>
+    <p>从北京出发，探索世界遗产黄山、徽派古村落、婺源田园风光与千年瓷都景德镇</p>
+    <div class="hero-tags">
+      <span class="tag">北京出发</span>
+      <span class="tag">轻松休闲</span>
+      <span class="tag">慢节奏</span>
+      <span class="tag">8 / 10 / 12 天</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 1: 景点简介 ==================== -->
+<section class="section" id="overview">
+  <h2 class="section-title"><span class="icon">📋</span> 景点简介</h2>
+
+  <div class="scenic-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Huangshan%2C_Clouds.jpg/640px-Huangshan%2C_Clouds.jpg" alt="黄山" loading="lazy">
+    <div class="content">
+      <h3>🏔️ 黄山风景区</h3>
+      <p class="desc">世界文化与自然双重遗产，中国十大名山之首。以奇松、怪石、云海、温泉、冬雪"五绝"著称。"五岳归来不看山，黄山归来不看岳"。</p>
+      <div class="highlights"><strong>看点：</strong>迎客松、光明顶、飞来石、西海大峡谷、日出云海</div>
+      <div class="tags">
+        <span class="tag">门票 190元</span>
+        <span class="tag warm">索道 170元</span>
+        <span class="tag">1天</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scenic-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Hongcun%2C_Anhui%2C_China.jpg/640px-Hongcun%2C_Anhui%2C_China.jpg" alt="宏村" loading="lazy">
+    <div class="content">
+      <h3>🏘️ 宏村</h3>
+      <p class="desc">世界文化遗产，徽派古村落代表。村落依山傍水，牛形布局，月沼南湖倒影是经典画面。《卧虎藏龙》取景地，被誉为"画里乡村"。</p>
+      <div class="highlights"><strong>看点：</strong>月沼、南湖、承志堂、古民居</div>
+      <div class="tags">
+        <span class="tag">门票 104元</span>
+        <span class="tag">半天~1天</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scenic-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Wuyuan_Rapeseed.jpg/640px-Wuyuan_Rapeseed.jpg" alt="婺源" loading="lazy">
+    <div class="content">
+      <h3>🌾 篁岭</h3>
+      <p class="desc">婺源最热门景点，梯田环绕的古村落。以"晒秋"闻名——秋季农作物晾晒在房顶，形成五彩斑斓的画面。虽5月无晒秋，但梯田绿野依然壮观。</p>
+      <div class="highlights"><strong>看点：</strong>晒秋观景台、梯田、花海、古村</div>
+      <div class="tags">
+        <span class="tag">门票 145元</span>
+        <span class="tag warm">索道 120元</span>
+        <span class="tag">半天~1天</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scenic-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Jingdezhen_Porcelain.jpg/640px-Jingdezhen_Porcelain.jpg" alt="景德镇" loading="lazy">
+    <div class="content">
+      <h3>🏺 景德镇</h3>
+      <p class="desc">中国瓷都，千年陶瓷文化传承地。现代文创街区陶溪川融合传统与时尚，是年轻人打卡热点。可体验陶瓷制作。</p>
+      <div class="highlights"><strong>看点：</strong>陶溪川文创街区、御窑厂、陶瓷博物馆、三宝村</div>
+      <div class="tags">
+        <span class="tag">独立售票</span>
+        <span class="tag">1天</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>🌿 西溪南古村</h3>
+      <p class="meta">黄山市徽州区 · 免费</p>
+      <p>枫杨林和丰乐溪畔的古村落，被誉为"现实版绿野仙踪"。相比宏村、西递游客更少，适合慢节奏休闲。</p>
+      <div class="info-row">
+        <span class="item"><strong>看点：</strong>枫杨林、丰乐溪、古民居、老街</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📐 呈坎古村</h3>
+      <p class="meta">门票 107元 · 半天</p>
+      <p>中国风水文化第一村，村落按八卦风水布局建造。始建于东汉，保存了大量明清古建筑。</p>
+      <div class="info-row">
+        <span class="item"><strong>看点：</strong>八卦布局、罗氏宗祠、古建筑群</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>⛰️ 齐云山</h3>
+      <p class="meta">休宁县 · 68元 + 索道60元</p>
+      <p>中国道教四大名山之一。丹霞地貌，山势平缓，道观古迹众多。相比黄山更轻松。</p>
+      <div class="info-row">
+        <span class="item"><strong>看点：</strong>月华街、玄天太素宫、玉虚宫</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🏠 西递</h3>
+      <p class="meta">世界遗产 · 104元 · 半天</p>
+      <p>与宏村并列的徽派古村落。保存最完整的徽派建筑群，牌坊林立，被誉为"中国明清民居博物馆"。</p>
+      <div class="info-row">
+        <span class="item"><strong>看点：</strong>牌坊群、敬爱堂、追慕堂</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🎬 南屏村</h3>
+      <p class="meta">50元 · 半天</p>
+      <p>千年古村，保存300多座明清古建筑。电影《菊豆》取景地，叶氏宗祠群规模宏大。游客极少，原生态体验。</p>
+      <div class="info-row">
+        <span class="item"><strong>看点：</strong>叶氏宗祠群、古民居、祠堂</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🪵 卢村木雕楼</h3>
+      <p class="meta">50元 · 1-2小时 · 距宏村3km</p>
+      <p>以精美木雕闻名。卢氏家族宅邸木雕工艺精湛，被誉为"中国木雕第一楼"。可与宏村一并游览。</p>
+      <div class="info-row">
+        <span class="item"><strong>看点：</strong>木雕楼群、卢氏宅邸</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📸 江岭</h3>
+      <p class="meta">通票覆盖 · 1-2小时</p>
+      <p>婺源著名梯田景区，万亩梯田层层叠叠。春季油菜花海闻名，5月绿野梯田依然壮观。</p>
+      <div class="info-row">
+        <span class="item"><strong>看点：</strong>万亩梯田、田园风光</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>💧 李坑</h3>
+      <p class="meta">通票覆盖 · 1-2小时</p>
+      <p>婺源小桥流水人家代表，村中小溪穿流，徽派民居沿溪而建。小巧精致，适合慢逛拍照。</p>
+      <div class="info-row">
+        <span class="item"><strong>看点：</strong>小桥流水、徽派民居、文昌阁</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🌳 晓起</h3>
+      <p class="meta">通票覆盖 · 1-2小时</p>
+      <p>分为上晓起、下晓起。古樟树群是特色，百年古樟参天，明清建筑保存完好。茶文化浓厚。</p>
+      <div class="info-row">
+        <span class="item"><strong>看点：</strong>古樟树群、古民居、茶园</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🏛️ 汪口</h3>
+      <p class="meta">通票覆盖 · 1小时</p>
+      <p>俞氏聚居地。俞氏宗祠是国宝级建筑，木雕工艺精湛。村中俞家大屋规模宏大。</p>
+      <div class="info-row">
+        <span class="item"><strong>看点：</strong>俞氏宗祠、俞家大屋</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🌈 彩虹桥</h3>
+      <p class="meta">通票覆盖 · 半小时</p>
+      <p>宋代廊桥，婺源标志性建筑。桥体木质结构，桥廊遮风避雨。位于清华镇，经典打卡点。</p>
+      <div class="info-row">
+        <span class="item"><strong>看点：</strong>宋代廊桥、溪水倒影</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🗻 三清山</h3>
+      <p class="meta">可选 · 120元 + 索道125元 · 1天</p>
+      <p>世界自然遗产，道教名山。以花岗岩峰林、云海、道教文化著称。巨蟒出山、东方女神是标志性景观。比黄山游客少。</p>
+      <div class="info-row">
+        <span class="item"><strong>看点：</strong>巨蟒出山、东方女神、阳光海岸、西海岸栈道</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 2: 方案对比 ==================== -->
+<section class="section" id="plans">
+  <h2 class="section-title"><span class="icon">🗓️</span> 三种方案概览</h2>
+
+  <h3 class="subsection-title"><span class="icon">📍</span> 核心景点分布</h3>
+  <div class="diagram">
+黄山北 ── 西溪南(入住) ── 呈坎
+    │
+    ├── 黄山风景区 ── 汤口镇
+    │
+    ├── 宏村 ── 西递 ── 南屏 ── 卢村
+    │
+    ├── 齐云山 ── 屯溪老街
+    │
+婺源 ── 篁岭 ── 江岭 ── 李坑 ── 晓起 ── 汪口 ── 彩虹桥
+    │
+    ├── 景德镇(可选)
+    │
+三清山(可选)
+  </div>
+
+  <h3 class="subsection-title"><span class="icon">📊</span> 方案对比</h3>
+  <div class="comparison-grid">
+    <div class="comparison-card">
+      <div class="plan-name">轻松版</div>
+      <div class="plan-days">8天</div>
+      <div class="plan-price">6,200-7,800元</div>
+      <p class="plan-desc">西溪南 + 黄山 + 宏村西递 + 婺源核心<br>适合时间有限、想轻松体验</p>
+    </div>
+    <div class="comparison-card featured">
+      <div class="plan-name">经典版</div>
+      <div class="plan-days">10天</div>
+      <div class="plan-price">7,750-9,350元</div>
+      <p class="plan-desc">轻松版 + 齐云山 + 景德镇<br>想深度体验徽州文化</p>
+    </div>
+    <div class="comparison-card">
+      <div class="plan-name">深度版</div>
+      <div class="plan-days">12天</div>
+      <div class="plan-price">8,900-10,800元</div>
+      <p class="plan-desc">经典版 + 三清山 + 更多婺源村落<br>时间充裕、喜欢慢游</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 3: 行李策略 ==================== -->
+<section class="section" id="luggage">
+  <h2 class="section-title"><span class="icon">🎒</span> 行李管理策略</h2>
+
+  <div class="tip-box">
+    <p><strong>核心原则：</strong>大行李箱寄存酒店，日常出行背小包。选择换酒店少的路线，减少搬运。关键节点换酒店，而非每天换。</p>
+  </div>
+
+  <h3 class="subsection-title"><span class="icon">🏨</span> 住宿基地规划</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>基地</th><th>住宿</th><th>覆盖景点</th><th>行李</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>西溪南/屯溪</strong></td><td>2-3晚</td><td>西溪南、呈坎、屯溪老街、齐云山</td><td><span class="badge green">✅ 大行李存放</span></td></tr>
+        <tr><td><strong>汤口镇</strong></td><td>1晚</td><td>黄山登山</td><td><span class="badge green">✅ 大行李寄存</span></td></tr>
+        <tr><td><strong>宏村</strong></td><td>1-2晚</td><td>宏村、西递、南屏、卢村</td><td><span class="badge green">✅ 大行李存放</span></td></tr>
+        <tr><td><strong>婺源/篁岭</strong></td><td>2-4晚</td><td>篁岭、江岭、李坑等婺源景点</td><td><span class="badge green">✅ 大行李存放</span></td></tr>
+        <tr><td><strong>景德镇</strong></td><td>1晚</td><td>陶溪川、御窑厂</td><td><span class="badge green">✅ 大行李存放</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip-box warm">
+    <p><strong>💡 行李寄存技巧</strong></p>
+    <p>· <strong>黄山登山日：</strong>大行李寄存汤口镇酒店，只带背包上山</p>
+    <p>· <strong>换酒店日：</strong>上午退房寄存行李，玩完后取行李前往下一站</p>
+    <p>· <strong>民宿大多可寄存：</strong>提前和老板沟通，通常免费</p>
+  </div>
+</section>
+
+<!-- ==================== SECTION 4: 方案一 8天 ==================== -->
+<section class="section" id="plan1">
+  <h2 class="section-title"><span class="icon">🗺️</span> 方案一：8天轻松版</h2>
+  <p style="color:var(--text-secondary);margin-bottom:16px;font-size:0.9rem;">适合时间有限，想轻松体验精华景点</p>
+
+  <h3 class="subsection-title"><span class="icon">📅</span> 行程概览</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>日期</th><th>住宿</th><th>行李</th><th>主要安排</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>5.15</td><td>西溪南</td><td><span class="badge green">存放</span></td><td>北京→黄山北，入住，逛西溪南</td></tr>
+        <tr><td>5.16</td><td>西溪南</td><td><span class="badge green">存放</span></td><td>朋友汇合，呈坎古村，聚餐</td></tr>
+        <tr><td>5.17</td><td>汤口镇</td><td><span class="badge green">存放</span></td><td>送朋友，前往汤口，住山下</td></tr>
+        <tr><td>5.18</td><td>宏村</td><td><span class="badge green">存放</span></td><td>登黄山，下山后住宏村</td></tr>
+        <tr><td>5.19</td><td>宏村</td><td><span class="badge green">存放</span></td><td>宏村晨景 + 西递一日游</td></tr>
+        <tr><td>5.20</td><td>婺源</td><td><span class="badge green">存放</span></td><td>前往婺源，游篁岭</td></tr>
+        <tr><td>5.21</td><td>婺源</td><td><span class="badge green">存放</span></td><td>江岭 + 李坑 + 思溪延村</td></tr>
+        <tr><td>5.22</td><td>返程</td><td>—</td><td>婺源站→北京</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subsection-title"><span class="icon">📝</span> 详细行程</h3>
+
+  <div class="card">
+    <div class="day-label">Day 1 · 5月15日 北京 → 西溪南</div>
+    <div class="route-step"><span class="time">交通</span><div class="content"><strong>高铁：</strong>北京南站 → 黄山北站（约5.5-6小时），打车前往西溪南（约20分钟）</div></div>
+    <div class="route-step"><span class="time">下午</span><div class="content">西溪南古村漫步，丰乐溪边发呆</div></div>
+    <div class="route-step"><span class="time">晚上</span><div class="content">晚餐品尝徽菜</div></div>
+  </div>
+
+  <div class="card">
+    <div class="day-label">Day 2 · 5月16日 西溪南会友日</div>
+    <div class="route-step"><span class="time">上午</span><div class="content">西溪南古镇闲逛拍照，朋友到达后汇合</div></div>
+    <div class="route-step"><span class="time">下午</span><div class="content"><strong>呈坎古村</strong>（距西溪南约15公里，打车20分钟），中国风水第一村，八卦布局</div></div>
+    <div class="route-step"><span class="time">晚上</span><div class="content">回西溪南聚餐，或去黄山市区（屯溪老街）</div></div>
+  </div>
+
+  <div class="card">
+    <div class="day-label">Day 3 · 5月17日 送别 + 前往黄山</div>
+    <div class="route-step"><span class="time">上午</span><div class="content">送朋友到黄山北站返程，收拾行李，前往汤口镇</div></div>
+    <div class="route-step"><span class="time">交通</span><div class="content">西溪南 → 汤口镇：约50分钟车程，大行李寄存汤口镇酒店</div></div>
+    <div class="route-step"><span class="time">下午</span><div class="content">休整，准备明天登山。可逛汤口镇采购零食</div></div>
+  </div>
+
+  <div class="card">
+    <div class="day-label">Day 4 · 5月18日 黄山登山日</div>
+    <div class="route-step"><span class="time">路线</span><div class="content"><strong>云谷寺索道上山</strong> → 始信峰 → 北海景区 → 光明顶 → 鳌鱼峰 → 迎客松 → <strong>玉屏索道下山</strong>，全程约5-6小时，强度中等</div></div>
+    <div class="route-step"><span class="time">下午</span><div class="content">下山后取行李，前往宏村（约40分钟）</div></div>
+  </div>
+
+  <div class="card">
+    <div class="day-label">Day 5 · 5月19日 宏村 + 西递</div>
+    <div class="route-step"><span class="time">上午</span><div class="content"><strong>宏村晨景：</strong>月沼倒影、南湖晨雾，参观承志堂、树人堂</div></div>
+    <div class="route-step"><span class="time">下午</span><div class="content"><strong>西递古村</strong>（距宏村约20分钟车程），牌坊群、敬爱堂、追慕堂</div></div>
+    <div class="route-step"><span class="time">晚上</span><div class="content">返回宏村住宿，夜景散步</div></div>
+  </div>
+
+  <div class="card">
+    <div class="day-label">Day 6 · 5月20日 宏村 → 婺源</div>
+    <div class="route-step"><span class="time">上午</span><div class="content"><strong>高铁：</strong>黄山北站 → 婺源站（约25分钟），宏村包车/打车到黄山北站（约50分钟）</div></div>
+    <div class="route-step"><span class="time">下午</span><div class="content"><strong>篁岭古村</strong>：晒秋观景台、梯田、花海</div></div>
+  </div>
+
+  <div class="card">
+    <div class="day-label">Day 7 · 5月21日 婺源深度游</div>
+    <div class="route-step"><span class="time">上午</span><div class="content">江岭梯田</div></div>
+    <div class="route-step"><span class="time">下午</span><div class="content">李坑 → 汪口 → 思溪延村</div></div>
+    <div class="route-step"><span class="time">交通</span><div class="content">包车一天约350-500元</div></div>
+  </div>
+
+  <div class="card">
+    <div class="day-label">Day 8 · 5月22日 返程</div>
+    <div class="route-step"><span class="time">交通</span><div class="content">婺源站 → 北京（高铁约6.5小时）</div></div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 5: 方案二 10天 ==================== -->
+<section class="section" id="plan2">
+  <h2 class="section-title"><span class="icon">🗺️</span> 方案二：10天经典版</h2>
+  <p style="color:var(--text-secondary);margin-bottom:16px;font-size:0.9rem;">在轻松版基础上，增加齐云山、景德镇</p>
+
+  <h3 class="subsection-title"><span class="icon">📅</span> 行程概览</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>日期</th><th>住宿</th><th>行李</th><th>主要安排</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>5.15</td><td>西溪南</td><td><span class="badge green">存放</span></td><td>北京→黄山北，逛西溪南</td></tr>
+        <tr><td>5.16</td><td>西溪南</td><td><span class="badge green">存放</span></td><td>朋友汇合，呈坎，聚餐</td></tr>
+        <tr><td>5.17</td><td>西溪南/屯溪</td><td><span class="badge green">存放</span></td><td><strong>齐云山一日游</strong>，住西溪南</td></tr>
+        <tr><td>5.18</td><td>汤口镇</td><td><span class="badge green">存放</span></td><td>送朋友，前往汤口</td></tr>
+        <tr><td>5.19</td><td>宏村</td><td><span class="badge green">存放</span></td><td>登黄山，住宏村</td></tr>
+        <tr><td>5.20</td><td>宏村</td><td><span class="badge green">存放</span></td><td>宏村 + 西递</td></tr>
+        <tr><td>5.21</td><td>婺源</td><td><span class="badge green">存放</span></td><td>宏村→婺源，篁岭</td></tr>
+        <tr><td>5.22</td><td>婺源</td><td><span class="badge green">存放</span></td><td>江岭 + 周边村落</td></tr>
+        <tr><td>5.23</td><td>景德镇</td><td><span class="badge green">存放</span></td><td><strong>婺源→景德镇</strong>，陶溪川</td></tr>
+        <tr><td>5.24</td><td>返程</td><td>—</td><td>景德镇北→北京</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subsection-title"><span class="icon">🆕</span> 新增行程详情</h3>
+  <div class="card">
+    <div class="day-label">Day 3 · 齐云山一日游</div>
+    <div class="route-step"><span class="time">交通</span><div class="content">西溪南 → 齐云山：约40分钟车程</div></div>
+    <div class="route-step"><span class="time">游览</span><div class="content">索道上山，游览月华街、玄天太素宫、玉虚宫，约3-4小时，当天往返住西溪南</div></div>
+  </div>
+  <div class="card">
+    <div class="day-label">Day 9 · 景德镇</div>
+    <div class="route-step"><span class="time">交通</span><div class="content">婺源 → 景德镇：高铁约30分钟，或包车1小时</div></div>
+    <div class="route-step"><span class="time">景点</span><div class="content">陶溪川文创街区（夜景好看，推荐晚上去）、御窑厂国家考古遗址公园、中国陶瓷博物馆、三宝国际陶艺村</div></div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 6: 方案三 12天 ==================== -->
+<section class="section" id="plan3">
+  <h2 class="section-title"><span class="icon">🗺️</span> 方案三：12天深度版</h2>
+  <p style="color:var(--text-secondary);margin-bottom:16px;font-size:0.9rem;">在经典版基础上，增加三清山、更多婺源村落</p>
+
+  <h3 class="subsection-title"><span class="icon">📅</span> 行程概览</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>日期</th><th>住宿</th><th>行李</th><th>主要安排</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>5.15</td><td>西溪南</td><td><span class="badge green">存放</span></td><td>北京→黄山北，西溪南</td></tr>
+        <tr><td>5.16</td><td>西溪南</td><td><span class="badge green">存放</span></td><td>朋友汇合，呈坎，聚餐</td></tr>
+        <tr><td>5.17</td><td>西溪南</td><td><span class="badge green">存放</span></td><td>齐云山一日游</td></tr>
+        <tr><td>5.18</td><td>汤口镇</td><td><span class="badge green">存放</span></td><td>送朋友，前往汤口</td></tr>
+        <tr><td>5.19</td><td>宏村</td><td><span class="badge green">存放</span></td><td>登黄山，住宏村</td></tr>
+        <tr><td>5.20</td><td>宏村</td><td><span class="badge green">存放</span></td><td>宏村晨景 + 西递</td></tr>
+        <tr><td>5.21</td><td>宏村</td><td><span class="badge green">存放</span></td><td><strong>南屏村 + 卢村木雕楼</strong></td></tr>
+        <tr><td>5.22</td><td>婺源</td><td><span class="badge green">存放</span></td><td>宏村→婺源，篁岭</td></tr>
+        <tr><td>5.23</td><td>婺源</td><td><span class="badge green">存放</span></td><td>江岭 + 晓起 + 汪口</td></tr>
+        <tr><td>5.24</td><td>婺源</td><td><span class="badge green">存放</span></td><td>李坑 + 思溪延村 + <strong>彩虹桥</strong></td></tr>
+        <tr><td>5.25</td><td>景德镇</td><td><span class="badge green">存放</span></td><td>婺源→景德镇</td></tr>
+        <tr><td>5.26</td><td>返程</td><td>—</td><td>景德镇北→北京</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subsection-title"><span class="icon">🆕</span> 新增行程详情</h3>
+  <div class="card">
+    <div class="day-label">Day 7 · 南屏村 + 卢村</div>
+    <div class="route-step"><span class="time">南屏村</span><div class="content">千年古村，300多座明清古建筑，《菊豆》取景地，叶氏宗祠群</div></div>
+    <div class="route-step"><span class="time">卢村</span><div class="content">中国木雕第一楼，距宏村约3公里，可骑行或打车</div></div>
+  </div>
+  <div class="card">
+    <div class="day-label">Day 9-10 · 更多婺源村落</div>
+    <div class="route-step"><span class="time">晓起村</span><div class="content">古樟树群，明清古建筑，上晓起、下晓起各有特色</div></div>
+    <div class="route-step"><span class="time">汪口村</span><div class="content">俞氏宗祠（国宝级），俞家大屋</div></div>
+    <div class="route-step"><span class="time">彩虹桥</span><div class="content">宋代廊桥，婺源标志性建筑，位于清华镇</div></div>
+  </div>
+  <div class="card">
+    <div class="day-label">三清山（可选替代）</div>
+    <div class="route-step"><span class="time">交通</span><div class="content">婺源 → 三清山：约1.5小时车程</div></div>
+    <div class="route-step"><span class="time">路线</span><div class="content">索道上山 → 巨蟒出山 → 东方女神 → 阳光海岸 → 西海岸栈道，游览约5-6小时</div></div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 7: 住宿推荐 ==================== -->
+<section class="section" id="hotel-xixinan">
+  <h2 class="section-title"><span class="icon">🏨</span> 住宿推荐</h2>
+
+  <div class="tip-box">
+    <p><strong>住宿策略：</strong>篁岭晒秋美宿、宏村月沼边民宿、黄山山顶（可选）值得住好，其他地方选经济型省钱。</p>
+  </div>
+
+  <h3 class="subsection-title">🏡 西溪南（推荐住2-3晚）</h3>
+  <p style="color:var(--text-muted);font-size:0.82rem;margin-bottom:10px;">适合作为第一站基地，行李可存放，覆盖西溪南、呈坎、齐云山</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>推荐</th><th>名称</th><th>价格</th><th>特点</th><th>推荐理由</th></tr></thead>
+      <tbody>
+        <tr><td class="stars">&#9733;&#9733;&#9733;</td><td><strong>望山生活·西溪南</strong></td><td class="price">500-700元</td><td>设计感强，临溪而建</td><td>环境最好，值得住好</td></tr>
+        <tr><td class="stars">&#9733;&#9733;&#9733;</td><td><strong>枫杨夜泊</strong></td><td class="price">400-600元</td><td>枫杨林旁，安静</td><td>氛围好，性价比高</td></tr>
+        <tr><td class="stars">&#9733;&#9733;</td><td>溪香花园民宿</td><td class="price-range">300-450元</td><td>古民居改造，温馨</td><td>经济实惠</td></tr>
+        <tr><td class="stars">&#9733;&#9733;</td><td>西溪南临溪民宿</td><td class="price-range">250-400元</td><td>临溪，简约</td><td>便宜方便</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="hotel-tangkou">
+  <h3 class="subsection-title">🏨 汤口镇（住1晚）</h3>
+  <p style="color:var(--text-muted);font-size:0.82rem;margin-bottom:10px;">黄山登山前住这里，行李可寄存，轻装上山</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>推荐</th><th>名称</th><th>价格</th><th>特点</th><th>推荐理由</th></tr></thead>
+      <tbody>
+        <tr><td class="stars">&#9733;&#9733;&#9733;</td><td><strong>云海楼酒店</strong></td><td class="price">300-450元</td><td>老牌民宿，服务好，免费寄存</td><td>性价比高，登山首选</td></tr>
+        <tr><td class="stars">&#9733;&#9733;</td><td>黄山云瑞酒店</td><td class="price-range">400-600元</td><td>离换乘中心近，四星标准</td><td>方便舒适</td></tr>
+        <tr><td class="stars">&#9733;&#9733;</td><td>汤泉大酒店</td><td class="price-range">350-500元</td><td>有温泉，四星</td><td>泡温泉放松</td></tr>
+        <tr><td class="stars">&#9733;</td><td>汤口快捷酒店</td><td class="price-range">200-300元</td><td>简约干净</td><td>最省钱</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="hotel-hongcun">
+  <h3 class="subsection-title">🌙 宏村（推荐住1-2晚）</h3>
+  <p style="color:var(--text-muted);font-size:0.82rem;margin-bottom:10px;">住村内可免早门票，月沼晨景必看</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>推荐</th><th>名称</th><th>价格</th><th>特点</th><th>推荐理由</th></tr></thead>
+      <tbody>
+        <tr><td class="stars">&#9733;&#9733;&#9733;</td><td><strong>宏村诗莉莉·青梅学社</strong></td><td class="price">600-900元</td><td>高端设计酒店，拍照好看</td><td>值得住好，体验感佳</td></tr>
+        <tr><td class="stars">&#9733;&#9733;&#9733;</td><td><strong>月沼边民宿</strong></td><td class="price">400-600元</td><td>月沼旁，方便拍晨景</td><td>位置绝佳，推荐</td></tr>
+        <tr><td class="stars">&#9733;&#9733;</td><td>宏村水墨东篱</td><td class="price-range">350-500元</td><td>南湖旁，环境好</td><td>性价比高</td></tr>
+        <tr><td class="stars">&#9733;&#9733;</td><td>宏村人家民宿</td><td class="price-range">300-450元</td><td>老牌民宿，朴实</td><td>经济实惠</td></tr>
+        <tr><td class="stars">&#9733;</td><td>宏村青年旅舍</td><td class="price-range">150-250元</td><td>简约，适合学生</td><td>最省钱</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="hotel-wuyuan">
+  <h3 class="subsection-title">🌾 篁岭/婺源（推荐住2-4晚）</h3>
+  <p style="color:var(--text-muted);font-size:0.82rem;margin-bottom:10px;">篁岭山上民宿夜景晨景绝佳，值得住好</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>推荐</th><th>名称</th><th>价格</th><th>特点</th><th>推荐理由</th></tr></thead>
+      <tbody>
+        <tr class="highlight"><td class="stars">&#9733;&#9733;&#9733;&#9733;</td><td><strong>篁岭晒秋美宿</strong></td><td class="price">700-1000元</td><td>景区内山上，夜景晨景绝佳</td><td><strong>强烈推荐，值得住好</strong></td></tr>
+        <tr><td class="stars">&#9733;&#9733;&#9733;</td><td>婺源厚塘庄园</td><td class="price-range">400-600元</td><td>精品民宿，环境优美</td><td>性价比高</td></tr>
+        <tr><td class="stars">&#9733;&#9733;</td><td>婺源县城精品民宿</td><td class="price-range">300-450元</td><td>交通便利，县城中心</td><td>方便出行</td></tr>
+        <tr><td class="stars">&#9733;&#9733;</td><td>江岭梯田民宿</td><td class="price-range">250-400元</td><td>梯田旁，观景方便</td><td>田园风光</td></tr>
+        <tr><td class="stars">&#9733;</td><td>婺源县城快捷酒店</td><td class="price-range">180-280元</td><td>简约干净</td><td>最省钱</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="hotel-jdz">
+  <h3 class="subsection-title">🏺 景德镇（住1晚）</h3>
+  <p style="color:var(--text-muted);font-size:0.82rem;margin-bottom:10px;">陶溪川夜景是亮点，住附近方便</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>推荐</th><th>名称</th><th>价格</th><th>特点</th><th>推荐理由</th></tr></thead>
+      <tbody>
+        <tr><td class="stars">&#9733;&#9733;&#9733;</td><td><strong>陶溪川附近精品民宿</strong></td><td class="price">300-500元</td><td>文艺氛围，夜景方便</td><td>推荐住陶溪川附近</td></tr>
+        <tr><td class="stars">&#9733;&#9733;&#9733;</td><td>景德镇陶溪川凯悦臻选</td><td class="price">700-1000元</td><td>五星高端，设计感强</td><td>值得住好，体验佳</td></tr>
+        <tr><td class="stars">&#9733;&#9733;</td><td>景德镇市区酒店</td><td class="price-range">250-400元</td><td>市中心，方便</td><td>经济实惠</td></tr>
+        <tr><td class="stars">&#9733;</td><td>景德镇青年旅舍</td><td class="price-range">150-250元</td><td>文艺青旅</td><td>最省钱</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="hotel-top">
+  <h3 class="subsection-title">🗻 黄山山顶（可选）</h3>
+  <p style="color:var(--text-muted);font-size:0.82rem;margin-bottom:10px;">想看日出需住山顶，价格贵但值得体验一次</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>推荐</th><th>名称</th><th>价格</th><th>特点</th><th>推荐理由</th></tr></thead>
+      <tbody>
+        <tr class="highlight"><td class="stars">&#9733;&#9733;&#9733;&#9733;</td><td><strong>北海宾馆</strong></td><td class="price">800-1500元</td><td>北海景区，位置好</td><td><strong>看日出首选，值得住好</strong></td></tr>
+        <tr><td class="stars">&#9733;&#9733;&#9733;</td><td>狮林大酒店</td><td class="price-range">600-1000元</td><td>始信峰附近</td><td>性价比稍高</td></tr>
+        <tr><td class="stars">&#9733;&#9733;</td><td>白云宾馆</td><td class="price-range">500-800元</td><td>光明顶附近</td><td>位置适中</td></tr>
+        <tr><td class="stars">&#9733;</td><td>普通标间/多人间</td><td class="price-range">300-600元</td><td>条件一般</td><td>省钱选择</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip-box warm">
+    <p>山顶住宿价格高，条件一般，但看日出值得体验一次。不想住山顶可住汤口镇，早上登山。</p>
+  </div>
+</section>
+
+<section class="section" id="hotel-sanqing">
+  <h3 class="subsection-title">🏔️ 三清山山下（可选）</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>推荐</th><th>名称</th><th>价格</th><th>特点</th><th>推荐理由</th></tr></thead>
+      <tbody>
+        <tr><td class="stars">&#9733;&#9733;&#9733;</td><td><strong>三清山金沙湾酒店</strong></td><td class="price">400-600元</td><td>索道站旁，方便</td><td>推荐住索道附近</td></tr>
+        <tr><td class="stars">&#9733;&#9733;</td><td>三清山山下民宿</td><td class="price-range">250-400元</td><td>环境好</td><td>性价比高</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== SECTION 8: 天气 ==================== -->
+<section class="section" id="weather">
+  <h2 class="section-title"><span class="icon">🌤️</span> 天气与穿衣指南</h2>
+
+  <h3 class="subsection-title">5月中旬天气</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>地区</th><th>气温</th><th>特点</th></tr></thead>
+      <tbody>
+        <tr><td>黄山山下</td><td>18-28°C</td><td>舒适，偶有阵雨</td></tr>
+        <tr><td>黄山山顶</td><td>10-18°C</td><td>温差大，多雾，风大</td></tr>
+        <tr><td>徽州古村</td><td>18-28°C</td><td>舒适，早晚微凉</td></tr>
+        <tr><td>婺源</td><td>18-28°C</td><td>湿度较高</td></tr>
+        <tr><td>景德镇</td><td>18-28°C</td><td>舒适</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subsection-title" style="margin-top:20px;">穿衣建议</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h3>日常穿着</h3>
+      <ul style="list-style:none;padding:0;font-size:0.88rem;color:var(--text-secondary);line-height:2;">
+        <li>上身：短袖/薄长袖 + 薄外套</li>
+        <li>下身：长裤或九分裤</li>
+        <li>鞋子：轻便运动鞋</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>登山穿搭（黄山）</h3>
+      <ul style="list-style:none;padding:0;font-size:0.88rem;color:var(--text-secondary);line-height:2;">
+        <li>内层：速干衣</li>
+        <li>中层：抓绒/薄羽绒</li>
+        <li>外层：轻便冲锋衣</li>
+        <li>鞋子：防滑登山鞋</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 9: 行李清单 ==================== -->
+<section class="section" id="checklist">
+  <h2 class="section-title"><span class="icon">📋</span> 行李清单</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>必备证件</h3>
+      <ul class="checklist">
+        <li>身份证（高铁、住宿必备）</li>
+        <li>学生证（部分景点优惠）</li>
+        <li>驾驶证（如需租车）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>衣物（8-12天量）</h3>
+      <ul class="checklist">
+        <li>短袖T恤 × 4-5</li>
+        <li>薄长袖 × 2-3</li>
+        <li>外套/开衫 × 1-2</li>
+        <li>长裤 × 3</li>
+        <li>内衣裤（按天数+2天）</li>
+        <li>袜子 × 10+</li>
+        <li>睡衣 × 2</li>
+        <li>轻便拖鞋</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>登山专用</h3>
+      <ul class="checklist">
+        <li>速干衣 × 1</li>
+        <li>抓绒/薄羽绒 × 1</li>
+        <li>冲锋衣/雨衣 × 1</li>
+        <li>登山鞋/防滑运动鞋</li>
+        <li>厚袜子 × 2</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>日常用品</h3>
+      <ul class="checklist">
+        <li>行李箱（24-26寸）</li>
+        <li>小背包（日常出行用）</li>
+        <li>充电宝（20000mAh）</li>
+        <li>手机充电器</li>
+        <li>相机 + 充电器</li>
+        <li>耳机</li>
+        <li>雨伞/折叠伞</li>
+        <li>纸巾/湿纸巾</li>
+        <li>水杯（保温杯）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>洗漱护肤</h3>
+      <ul class="checklist">
+        <li>牙刷/牙膏/洗面奶</li>
+        <li>旅行装洗发水/沐浴露</li>
+        <li>毛巾（民宿一般有，可自带）</li>
+        <li>护肤品（水/乳/面霜）</li>
+        <li>防晒霜（SPF30+）</li>
+        <li>唇膏</li>
+        <li>面膜（可选）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>常用药品</h3>
+      <ul class="checklist">
+        <li>感冒药</li>
+        <li>肠胃药</li>
+        <li>晕车药</li>
+        <li>创可贴</li>
+        <li>驱蚊水</li>
+        <li>个人常用药</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="max-width:300px;">
+    <h3>其他</h3>
+    <ul class="checklist">
+      <li>现金（800-1500元）</li>
+      <li>银行卡</li>
+      <li>行李锁</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== SECTION 10: 预算 ==================== -->
+<section class="section" id="budget">
+  <h2 class="section-title"><span class="icon">💰</span> 预算参考（单人，性价比住宿）</h2>
+
+  <div class="comparison-grid">
+    <div class="comparison-card">
+      <div class="plan-name">8天轻松版</div>
+      <div class="plan-days">6,200-7,800元</div>
+      <p class="plan-desc">
+        交通 1,500 + 当地 700<br>
+        住宿 2,000-2,800<br>
+        门票 700 + 餐饮 1,000-1,400<br>
+        其他 300
+      </p>
+    </div>
+    <div class="comparison-card featured">
+      <div class="plan-name">10天经典版</div>
+      <div class="plan-days">7,750-9,350元</div>
+      <p class="plan-desc">
+        交通 1,500 + 当地 900<br>
+        住宿 2,700-3,500<br>
+        门票 850 + 餐饮 1,300-1,700<br>
+        其他 400
+      </p>
+    </div>
+    <div class="comparison-card">
+      <div class="plan-name">12天深度版</div>
+      <div class="plan-days">8,900-10,800元</div>
+      <p class="plan-desc">
+        交通 1,500 + 当地 1,100<br>
+        住宿 3,300-4,200<br>
+        门票 1,000 + 餐饮 1,500-2,000<br>
+        其他 500
+      </p>
+    </div>
+  </div>
+
+  <h3 class="subsection-title">省钱技巧</h3>
+  <div class="tip-box">
+    <p>1. <strong>西溪南、汤口镇、景德镇</strong>：选经济型，300-400元/晚</p>
+    <p>2. <strong>宏村、篁岭</strong>：选好一点，450-800元/晚，体验感佳</p>
+    <p>3. <strong>黄山山顶</strong>：可选普通标间300-600元，看日出值得</p>
+    <p>4. <strong>提前预订</strong>：旺季价格浮动大，提前1-2周预订</p>
+    <p>5. <strong>住村内</strong>：宏村住村内可免早门票（省104元）</p>
+  </div>
+</section>
+
+<!-- ==================== SECTION 11: 实用贴士 ==================== -->
+<section class="section" id="tips">
+  <h2 class="section-title"><span class="icon">💡</span> 实用贴士</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>黄山登山</h3>
+      <ul style="list-style:none;padding:0;font-size:0.88rem;color:var(--text-secondary);line-height:2;">
+        <li><strong>索道选择：</strong>云谷寺上（省力），玉屏下（经典）</li>
+        <li><strong>山上餐饮贵：</strong>带些面包、巧克力、水</li>
+        <li><strong>行李寄存：</strong>汤口镇酒店免费寄存</li>
+        <li><strong>日出时间：</strong>5月中旬约5:00-5:30，提前查看天气</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>徽州古村</h3>
+      <ul style="list-style:none;padding:0;font-size:0.88rem;color:var(--text-secondary);line-height:2;">
+        <li><strong>宏村：</strong>住村里可免早门票，月沼晨景必看</li>
+        <li><strong>西递：</strong>更安静，适合慢逛</li>
+        <li><strong>呈坎：</strong>西溪南附近，可顺道游览</li>
+        <li><strong>南屏：</strong>原生态，游客少</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>婺源游览</h3>
+      <ul style="list-style:none;padding:0;font-size:0.88rem;color:var(--text-secondary);line-height:2;">
+        <li><strong>通票：</strong>210元/人，5天有效，大部分景点覆盖</li>
+        <li><strong>篁岭：</strong>单独售票145元+索道120元，最值得去</li>
+        <li><strong>交通：</strong>景点分散，建议包车，每天约350-500元</li>
+        <li><strong>篁岭住宿：</strong>住山上民宿，夜景晨景绝佳</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>景德镇</h3>
+      <ul style="list-style:none;padding:0;font-size:0.88rem;color:var(--text-secondary);line-height:2;">
+        <li><strong>陶溪川：</strong>周五周六有创意集市，夜景好看</li>
+        <li><strong>陶瓷体验：</strong>可在陶溪川或三宝村体验制瓷</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>行李管理</h3>
+      <ul style="list-style:none;padding:0;font-size:0.88rem;color:var(--text-secondary);line-height:2;">
+        <li><strong>大行李放酒店：</strong>每次换酒店寄存，轻装出行</li>
+        <li><strong>贵重物品随身：</strong>现金、相机、证件</li>
+        <li><strong>民宿寄存：</strong>提前和老板沟通，通常免费</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>美食推荐</h3>
+      <ul style="list-style:none;padding:0;font-size:0.88rem;color:var(--text-secondary);line-height:2;">
+        <li>臭鳜鱼（徽菜代表）</li>
+        <li>毛豆腐</li>
+        <li>徽州烧饼</li>
+        <li>黄山双石（石耳炖石鸡）</li>
+        <li>婺源汽糕、清明果</li>
+        <li>景德镇冷粉、碱水粑</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 12: 应急预案 ==================== -->
+<section class="section" id="emergency">
+  <h2 class="section-title"><span class="icon">🚨</span> 应急预案</h2>
+
+  <div class="tip-box warm">
+    <p><strong>天气变化</strong></p>
+    <p>· 关注"黄山景区"公众号获取实时天气</p>
+    <p>· 如遇大雨，黄山可能关闭部分景点</p>
+    <p>· 雨天备选：黄山市区博物馆、屯溪老街、景德镇</p>
+  </div>
+
+  <h3 class="subsection-title" style="margin-top:20px;">行程调整建议</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h3>时间不够时</h3>
+      <ul style="list-style:none;padding:0;font-size:0.88rem;color:var(--text-secondary);line-height:2;">
+        <li>压缩宏村西递为1天</li>
+        <li>减少婺源景点数量</li>
+        <li>跳过景德镇或齐云山</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>时间充裕时</h3>
+      <ul style="list-style:none;padding:0;font-size:0.88rem;color:var(--text-secondary);line-height:2;">
+        <li>增加三清山（1天）</li>
+        <li>增加九华山（1-2天，佛教名山）</li>
+        <li>婺源深度游，多住篁岭</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>不想登山时</h3>
+      <ul style="list-style:none;padding:0;font-size:0.88rem;color:var(--text-secondary);line-height:2;">
+        <li>黄山可改为齐云山（更轻松）</li>
+        <li>增加更多古村落（南屏、卢村、屏山）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 13: 联系方式 ==================== -->
+<section class="section" id="contacts">
+  <h2 class="section-title"><span class="icon">📞</span> 联系方式</h2>
+
+  <h3 class="subsection-title">重要电话</h3>
+  <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
+    <div class="card" style="text-align:center;">
+      <h3>黄山景区</h3>
+      <p style="font-size:1.2rem;font-weight:700;color:var(--accent);margin-top:6px;">0559-5580327</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h3>婺源旅游</h3>
+      <p style="font-size:1.2rem;font-weight:700;color:var(--accent);margin-top:6px;">0793-7410999</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h3>景德镇旅游</h3>
+      <p style="font-size:1.2rem;font-weight:700;color:var(--accent);margin-top:6px;">0798-8585558</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h3>高铁客服</h3>
+      <p style="font-size:1.2rem;font-weight:700;color:var(--accent);margin-top:6px;">12306</p>
+    </div>
+  </div>
+
+  <h3 class="subsection-title" style="margin-top:20px;">有用公众号/App</h3>
+  <ul style="list-style:none;padding:0;font-size:0.88rem;color:var(--text-secondary);line-height:2.2;">
+    <li>黄山旅游官方平台（预约门票）</li>
+    <li>携程/飞猪/美团（订票、订房）</li>
+    <li>高德/百度地图（导航）</li>
+  </ul>
+</section>
+
+<!-- ==================== SECTION 14: 亮点总结 ==================== -->
+<section class="section" id="highlights">
+  <h2 class="section-title"><span class="icon">⭐</span> 行程亮点总结</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>景点</th><th>亮点</th><th>建议停留</th><th>推荐住宿</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>西溪南</strong></td><td>现实版绿野仙踪</td><td>1天</td><td>溪香花园（经济型）</td></tr>
+        <tr><td><strong>呈坎</strong></td><td>中国风水第一村</td><td>半天</td><td>西溪南住宿覆盖</td></tr>
+        <tr><td><strong>齐云山</strong></td><td>道教名山，丹霞地貌</td><td>1天</td><td>西溪南住宿覆盖</td></tr>
+        <tr><td><strong>黄山</strong></td><td>五岳归来不看山</td><td>1天</td><td>汤口镇云海楼 / 山顶北海宾馆（看日出）</td></tr>
+        <tr><td><strong>宏村</strong></td><td>画里乡村，月沼倒影</td><td>1-2天</td><td><strong>月沼边民宿（值得住好）</strong></td></tr>
+        <tr><td><strong>西递</strong></td><td>徽派建筑博物馆</td><td>半天</td><td>宏村住宿覆盖</td></tr>
+        <tr><td><strong>南屏</strong></td><td>原生态古村</td><td>半天</td><td>宏村住宿覆盖</td></tr>
+        <tr><td><strong>卢村</strong></td><td>中国木雕第一楼</td><td>1小时</td><td>宏村住宿覆盖</td></tr>
+        <tr class="highlight"><td><strong>篁岭</strong></td><td>晒秋人家，梯田风光</td><td>1天</td><td><strong>篁岭晒秋美宿（强烈推荐）</strong></td></tr>
+        <tr><td><strong>江岭</strong></td><td>万亩梯田</td><td>半天</td><td>婺源住宿覆盖</td></tr>
+        <tr><td><strong>李坑</strong></td><td>小桥流水人家</td><td>1小时</td><td>婺源住宿覆盖</td></tr>
+        <tr><td><strong>景德镇</strong></td><td>瓷都，陶溪川夜景</td><td>1天</td><td>陶溪川附近民宿</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Footer -->
+<div class="footer">
+  <div class="wish">祝你毕业旅行愉快！</div>
+  <p>此规划可根据实际天气和心情灵活调整，重点是放松和享受旅途</p>
+  <p>行李放酒店，轻装出行，不用每天搬来搬去</p>
+  <p style="margin-top:4px;">篁岭晒秋美宿、宏村月沼边民宿值得住好，其他地方选经济型</p>
+</div>
+
+</main>
+
+<script>
+// Sidebar toggle (mobile)
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.querySelector('.sidebar-overlay');
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('open');
+}
+
+// Sidebar section collapse
+function toggleSection(btn) {
+  btn.classList.toggle('collapsed');
+  const links = btn.nextElementSibling;
+  links.classList.toggle('hidden');
+}
+
+// Active link tracking on scroll
+(function() {
+  const sidebarLinks = document.querySelectorAll('.sidebar-links a');
+  const sections = [];
+  sidebarLinks.forEach(function(link) {
+    const id = link.getAttribute('href').substring(1);
+    const section = document.getElementById(id);
+    if (section) sections.push({ el: section, link: link });
+  });
+
+  function update() {
+    let current = sections[0];
+    const scrollY = window.scrollY + 100;
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].el.offsetTop <= scrollY) {
+        current = sections[i];
+      }
+    }
+    sidebarLinks.forEach(function(l) { l.classList.remove('active'); });
+    if (current) current.link.classList.add('active');
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+// Close sidebar on link click (mobile)
+document.querySelectorAll('.sidebar-links a').forEach(function(link) {
+  link.addEventListener('click', function() {
+    if (window.innerWidth <= 900) {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.querySelector('.sidebar-overlay');
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+    }
+  });
+});
+</script>
+</body>
+</html>
