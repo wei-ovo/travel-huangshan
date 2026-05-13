@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>毕业旅行规划 —— 黄山·徽州·婺源·周边</title>
+<title>✨ 毕业旅行规划 —— 黄山·徽州·婺源·周边（和小许宝贝的甜蜜之旅）</title>
 <style>
 /* ===== Reset & Base ===== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -18,6 +18,10 @@
   --accent-light: #e8f0e8;
   --accent-warm: #b85c38;
   --accent-warm-light: #fdf0e8;
+  --accent-soft: #7eb8da;
+  --accent-soft-light: #e8f4f8;
+  --accent-calm: #a8c4b8;
+  --accent-calm-light: #f0f8f4;
   --border: #e5e2dd;
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
   --shadow-md: 0 4px 12px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.04);
@@ -53,6 +57,16 @@ body {
   border-bottom: 1px solid var(--border);
   display: flex; align-items: center; padding: 0 24px;
   gap: 16px;
+}
+.couple-badge {
+  background: linear-gradient(135deg, var(--accent-soft-light), var(--accent-calm-light));
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  color: var(--accent-soft);
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid rgba(126, 184, 218, 0.3);
 }
 .menu-toggle {
   display: none;
@@ -193,6 +207,98 @@ body {
   border: 1px solid rgba(255,255,255,0.15);
 }
 
+.hero-tags .tag.couple {
+  background: linear-gradient(135deg, rgba(126, 196, 168, 0.25), rgba(126, 184, 218, 0.25));
+  border-color: rgba(126, 184, 218, 0.3);
+}
+
+/* ===== Couple Banner ===== */
+.couple-banner {
+  background: linear-gradient(135deg, var(--accent-soft-light), var(--accent-calm-light));
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid rgba(126, 184, 218, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+.couple-banner::before {
+  content: "✨";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  opacity: 0.6;
+}
+.couple-banner .avatar-group {
+  display: flex;
+  gap: -8px;
+}
+.couple-banner .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  border: 2px solid #fff;
+  box-shadow: var(--shadow-sm);
+}
+.couple-banner .avatar + .avatar {
+  margin-left: -12px;
+}
+.couple-banner .message {
+  flex: 1;
+}
+.couple-banner .message .title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent-soft);
+  margin-bottom: 2px;
+}
+.couple-banner .message .subtitle {
+  font-size: 0.82rem;
+  color: #7a9a9a;
+}
+
+/* ===== Couple Memory Card ===== */
+.memory-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 2px solid var(--accent-soft-light);
+  position: relative;
+}
+.memory-card::before {
+  content: "✨";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 1.2rem;
+}
+.memory-card .memory-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent-soft);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.memory-card .memory-content {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
 /* ===== Section ===== */
 .section {
   margin-bottom: 32px;
@@ -303,6 +409,10 @@ body {
 .scenic-card .content .tags .tag.warm {
   background: var(--accent-warm-light);
   color: var(--accent-warm);
+}
+.scenic-card .content .tags .tag.love {
+  background: var(--accent-soft-light);
+  color: var(--accent-soft);
 }
 
 /* ===== Tables ===== */
@@ -533,6 +643,9 @@ td strong { color: var(--accent); }
   .card-grid { grid-template-columns: 1fr; }
   .comparison-grid { grid-template-columns: 1fr; }
   .header-meta { display: none; }
+  .couple-badge { font-size: 0.68rem; padding: 3px 10px; }
+  .couple-banner { flex-direction: column; text-align: center; }
+  .couple-banner::before { display: none; }
 }
 @media (max-width: 480px) {
   html { font-size: 14px; }
@@ -559,6 +672,7 @@ td strong { color: var(--accent); }
     <span></span><span></span><span></span>
   </button>
   <h1>毕业旅行规划 <span class="accent">黄山·徽州·婺源</span></h1>
+  <span class="couple-badge">✨ 最爱小许宝贝</span>
   <div class="header-meta">
     <span>北京出发</span>
     <span class="dot">轻松休闲 · 慢节奏 · 深度游</span>
@@ -635,12 +749,13 @@ td strong { color: var(--accent); }
 <main class="main">
 
 <!-- Hero -->
-<div class="hero">
-  <img src="https://images.unsplash.com/photo-1545893835-abaa50cbe628?w=1200&h=400&fit=crop" alt="黄山云海" loading="eager">
-  <div class="hero-content">
-    <h2>毕业旅行规划 —— 黄山·徽州·婺源·周边</h2>
-    <p>从北京出发，探索世界遗产黄山、徽派古村落、婺源田园风光与千年瓷都景德镇</p>
+<div class="hero" style="background: linear-gradient(135deg, var(--accent-soft-light), var(--accent-calm-light), var(--accent-light)); height: auto; padding: 40px;">
+  <div class="hero-content" style="position: relative; background: transparent; color: var(--text);">
+    <h2 style="color: var(--accent-soft);">✨ 毕业旅行规划 —— 黄山·徽州·婺源·周边</h2>
+    <p style="color: var(--text-secondary); opacity: 1;">和小许宝贝一起，从北京出发，探索世界遗产黄山、徽派古村落、婺源田园风光与千年瓷都景德镇</p>
     <div class="hero-tags">
+      <span class="tag couple">🥰 情侣专属</span>
+      <span class="tag couple">🌟 甜蜜之旅</span>
       <span class="tag">北京出发</span>
       <span class="tag">轻松休闲</span>
       <span class="tag">慢节奏</span>
@@ -649,64 +764,72 @@ td strong { color: var(--accent); }
   </div>
 </div>
 
+<!-- Couple Banner -->
+<div class="couple-banner">
+  <div class="avatar-group">
+    <div class="avatar">👤</div>
+    <div class="avatar">🥰</div>
+  </div>
+  <div class="message">
+    <div class="title">🎉 这是和小许宝贝的毕业纪念之旅</div>
+    <div class="subtitle">记录我们共同的美好时光，一起走过山川湖海</div>
+  </div>
+</div>
+
 <!-- ==================== SECTION 1: 景点简介 ==================== -->
 <section class="section" id="overview">
   <h2 class="section-title"><span class="icon">📋</span> 景点简介</h2>
 
-  <div class="scenic-card">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Huangshan%2C_Clouds.jpg/640px-Huangshan%2C_Clouds.jpg" alt="黄山" loading="lazy">
-    <div class="content">
-      <h3>🏔️ 黄山风景区</h3>
-      <p class="desc">世界文化与自然双重遗产，中国十大名山之首。以奇松、怪石、云海、温泉、冬雪"五绝"著称。"五岳归来不看山，黄山归来不看岳"。</p>
-      <div class="highlights"><strong>看点：</strong>迎客松、光明顶、飞来石、西海大峡谷、日出云海</div>
-      <div class="tags">
-        <span class="tag">门票 190元</span>
-        <span class="tag warm">索道 170元</span>
-        <span class="tag">1天</span>
-      </div>
+  <!-- Couple Memory Card -->
+  <div class="memory-card">
+    <div class="memory-title"><span class="icon">✨</span> 甜蜜时刻期待清单</div>
+    <div class="memory-content">
+      <p>🌟 黄山山顶一起看日出云海，见证我们的美好时刻</p>
+      <p>🌟 宏村月沼边牵手漫步，感受画里乡村的诗意</p>
+      <p>🌟 篁岭梯田前合照留念，记录我们的甜蜜瞬间</p>
+      <p>🌟 景德镇一起体验陶瓷制作，创造属于我们的纪念品</p>
+      <p>🌟 每一个日落和黄昏，都是我们旅途的美好见证</p>
     </div>
   </div>
 
-  <div class="scenic-card">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Hongcun%2C_Anhui%2C_China.jpg/640px-Hongcun%2C_Anhui%2C_China.jpg" alt="宏村" loading="lazy">
-    <div class="content">
-      <h3>🏘️ 宏村</h3>
-      <p class="desc">世界文化遗产，徽派古村落代表。村落依山傍水，牛形布局，月沼南湖倒影是经典画面。《卧虎藏龙》取景地，被誉为"画里乡村"。</p>
-      <div class="highlights"><strong>看点：</strong>月沼、南湖、承志堂、古民居</div>
-      <div class="tags">
-        <span class="tag">门票 104元</span>
-        <span class="tag">半天~1天</span>
+  <div class="card" style="border: 2px solid var(--accent-soft-light);">
+      <h3>🏔️ 黄山风景区 ✨</h3>
+      <p class="meta">世界文化与自然双重遗产 · 门票190元+索道170元</p>
+      <p>中国十大名山之首。以奇松、怪石、云海、温泉、冬雪"五绝"著称。"五岳归来不看山，黄山归来不看岳"。和小许宝贝一起看日出云海，是人生必体验的美好时刻</p>
+      <div class="info-row">
+        <span class="item"><strong>看点：</strong>迎客松、光明顶、飞来石、西海大峡谷、日出云海</span>
+        <span class="item"><span class="badge" style="background: var(--accent-soft-light); color: var(--accent-soft);">🌟 情侣必去</span></span>
       </div>
     </div>
-  </div>
 
-  <div class="scenic-card">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Wuyuan_Rapeseed.jpg/640px-Wuyuan_Rapeseed.jpg" alt="婺源" loading="lazy">
-    <div class="content">
-      <h3>🌾 篁岭</h3>
-      <p class="desc">婺源最热门景点，梯田环绕的古村落。以"晒秋"闻名——秋季农作物晾晒在房顶，形成五彩斑斓的画面。虽5月无晒秋，但梯田绿野依然壮观。</p>
-      <div class="highlights"><strong>看点：</strong>晒秋观景台、梯田、花海、古村</div>
-      <div class="tags">
-        <span class="tag">门票 145元</span>
-        <span class="tag warm">索道 120元</span>
-        <span class="tag">半天~1天</span>
+  <div class="card" style="border: 2px solid var(--accent-soft-light);">
+      <h3>🏘️ 宏村 ✨</h3>
+      <p class="meta">世界文化遗产 · 门票104元 · 半天~1天</p>
+      <p>徽派古村落代表。村落依山傍水，牛形布局，月沼南湖倒影是经典画面。《卧虎藏龙》取景地，被誉为"画里乡村"。和小许宝贝牵手漫步月沼边，感受诗意氛围</p>
+      <div class="info-row">
+        <span class="item"><strong>看点：</strong>月沼、南湖、承志堂、古民居</span>
+        <span class="item"><span class="badge" style="background: var(--accent-soft-light); color: var(--accent-soft);">🌟 月沼晨景必看</span></span>
       </div>
     </div>
-  </div>
 
-  <div class="scenic-card">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Jingdezhen_Porcelain.jpg/640px-Jingdezhen_Porcelain.jpg" alt="景德镇" loading="lazy">
-    <div class="content">
+  <div class="card" style="border: 2px solid var(--accent-soft-light);">
+      <h3>🌾 篁岭 🌸</h3>
+      <p class="meta">婺源最热门景点 · 门票145元+索道120元</p>
+      <p>梯田环绕的古村落。以"晒秋"闻名——秋季农作物晾晒在房顶，形成五彩斑斓的画面。虽5月无晒秋，但梯田绿野依然壮观。和小许宝贝住山上民宿，看夜景晨景，留下美好回忆</p>
+      <div class="info-row">
+        <span class="item"><strong>看点：</strong>晒秋观景台、梯田、花海、古村</span>
+        <span class="item"><span class="badge" style="background: var(--accent-soft-light); color: var(--accent-soft);">🌟 山上民宿超赞</span></span>
+      </div>
+    </div>
+
+  <div class="card">
       <h3>🏺 景德镇</h3>
-      <p class="desc">中国瓷都，千年陶瓷文化传承地。现代文创街区陶溪川融合传统与时尚，是年轻人打卡热点。可体验陶瓷制作。</p>
-      <div class="highlights"><strong>看点：</strong>陶溪川文创街区、御窑厂、陶瓷博物馆、三宝村</div>
-      <div class="tags">
-        <span class="tag">独立售票</span>
-        <span class="tag">1天</span>
+      <p class="meta">中国瓷都 · 独立售票 · 1天</p>
+      <p>千年陶瓷文化传承地。现代文创街区陶溪川融合传统与时尚，是年轻人打卡热点。可体验陶瓷制作，和小许宝贝一起创造属于你们的纪念品</p>
+      <div class="info-row">
+        <span class="item"><strong>看点：</strong>陶溪川文创街区、御窑厂、陶瓷博物馆、三宝村</span>
       </div>
     </div>
-  </div>
-
   <div class="card-grid">
     <div class="card">
       <h3>🌿 西溪南古村</h3>
@@ -829,6 +952,16 @@ td strong { color: var(--accent); }
   </div>
 
   <h3 class="subsection-title"><span class="icon">📊</span> 方案对比</h3>
+
+  <!-- Couple Tip for Plans -->
+  <div class="tip-box" style="background: linear-gradient(135deg, var(--accent-soft-light), var(--accent-calm-light)); border-left-color: var(--accent-soft);">
+    <p><strong>✨ 情侣旅行贴心提示：</strong></p>
+    <p>· 选择适合两个人体力和时间的方案，不必贪多</p>
+    <p>· 黄山山顶看日出是情侣必体验，住山顶北海宾馆</p>
+    <p>· 篁岭山上民宿夜景超赞，和小许宝贝一起看</p>
+    <p>· 每天留点时间牵手漫步，比赶景点更重要</p>
+  </div>
+
   <div class="comparison-grid">
     <div class="comparison-card">
       <div class="plan-name">轻松版</div>
@@ -910,10 +1043,10 @@ td strong { color: var(--accent); }
   <h3 class="subsection-title"><span class="icon">📝</span> 详细行程</h3>
 
   <div class="card">
-    <div class="day-label">Day 1 · 5月15日 北京 → 西溪南</div>
-    <div class="route-step"><span class="time">交通</span><div class="content"><strong>高铁：</strong>北京南站 → 黄山北站（约5.5-6小时），打车前往西溪南（约20分钟）</div></div>
-    <div class="route-step"><span class="time">下午</span><div class="content">西溪南古村漫步，丰乐溪边发呆</div></div>
-    <div class="route-step"><span class="time">晚上</span><div class="content">晚餐品尝徽菜</div></div>
+    <div class="day-label">Day 1 · 5月15日 北京 → 西溪南 ✨</div>
+    <div class="route-step"><span class="time">交通</span><div class="content"><strong>高铁：</strong>北京南站 → 黄山北站（约5.5-6小时），和小许宝贝一起出发啦！打车前往西溪南（约20分钟）</div></div>
+    <div class="route-step"><span class="time">下午</span><div class="content">西溪南古村漫步，丰乐溪边发呆，牵手感受"现实版绿野仙踪"</div></div>
+    <div class="route-step"><span class="time">晚上</span><div class="content">晚餐品尝徽菜，记录我们的第一天旅途</div></div>
   </div>
 
   <div class="card">
@@ -931,22 +1064,24 @@ td strong { color: var(--accent); }
   </div>
 
   <div class="card">
-    <div class="day-label">Day 4 · 5月18日 黄山登山日</div>
-    <div class="route-step"><span class="time">路线</span><div class="content"><strong>云谷寺索道上山</strong> → 始信峰 → 北海景区 → 光明顶 → 鳌鱼峰 → 迎客松 → <strong>玉屏索道下山</strong>，全程约5-6小时，强度中等</div></div>
-    <div class="route-step"><span class="time">下午</span><div class="content">下山后取行李，前往宏村（约40分钟）</div></div>
+    <div class="day-label">Day 4 · 5月18日 黄山登山日 🌟</div>
+    <div class="route-step"><span class="time">路线</span><div class="content"><strong>云谷寺索道上山</strong> → 始信峰 → 北海景区 → 光明顶 → 鳌鱼峰 → 迎客松 → <strong>玉屏索道下山</strong>，全程约5-6小时。和小许宝贝一起挑战黄山，创造难忘回忆！</div></div>
+    <div class="route-step"><span class="time">下午</span><div class="content">下山后取行李，前往宏村（约40分钟），入住月沼边民宿</div></div>
+    <div class="route-step"><span class="time">贴士</span><div class="content">如果想看日出，可选择住山顶北海宾馆，和小许宝贝一起迎接黎明 ✨</div></div>
   </div>
 
   <div class="card">
-    <div class="day-label">Day 5 · 5月19日 宏村 + 西递</div>
-    <div class="route-step"><span class="time">上午</span><div class="content"><strong>宏村晨景：</strong>月沼倒影、南湖晨雾，参观承志堂、树人堂</div></div>
+    <div class="day-label">Day 5 · 5月19日 宏村 + 西递 ✨</div>
+    <div class="route-step"><span class="time">上午</span><div class="content"><strong>宏村晨景：</strong>和小许宝贝一起看月沼倒影、南湖晨雾，牵手漫步"画里乡村"，甜蜜拍照留念</div></div>
     <div class="route-step"><span class="time">下午</span><div class="content"><strong>西递古村</strong>（距宏村约20分钟车程），牌坊群、敬爱堂、追慕堂</div></div>
-    <div class="route-step"><span class="time">晚上</span><div class="content">返回宏村住宿，夜景散步</div></div>
+    <div class="route-step"><span class="time">晚上</span><div class="content">返回宏村住宿，夜景散步，记录我们的美好时光</div></div>
   </div>
 
   <div class="card">
-    <div class="day-label">Day 6 · 5月20日 宏村 → 婺源</div>
+    <div class="day-label">Day 6 · 5月20日 宏村 → 婺源 🌟</div>
     <div class="route-step"><span class="time">上午</span><div class="content"><strong>高铁：</strong>黄山北站 → 婺源站（约25分钟），宏村包车/打车到黄山北站（约50分钟）</div></div>
-    <div class="route-step"><span class="time">下午</span><div class="content"><strong>篁岭古村</strong>：晒秋观景台、梯田、花海</div></div>
+    <div class="route-step"><span class="time">下午</span><div class="content"><strong>篁岭古村：</strong>和小许宝贝一起游览晒秋观景台、梯田、花海，入住山上民宿</div></div>
+    <div class="route-step"><span class="time">晚上</span><div class="content">篁岭夜景，和宝贝一起看灯火阑珊的梯田，浪漫满分 🌙</div></div>
   </div>
 
   <div class="card">
@@ -957,8 +1092,9 @@ td strong { color: var(--accent); }
   </div>
 
   <div class="card">
-    <div class="day-label">Day 8 · 5月22日 返程</div>
-    <div class="route-step"><span class="time">交通</span><div class="content">婺源站 → 北京（高铁约6.5小时）</div></div>
+    <div class="day-label">Day 8 · 5月22日 返程 ✨</div>
+    <div class="route-step"><span class="time">交通</span><div class="content">婺源站 → 北京（高铁约6.5小时），和小许宝贝一起回顾旅途中的甜蜜瞬间</div></div>
+    <div class="route-step"><span class="time">回味</span><div class="content">这次毕业旅行，是我们美好旅途的篇章，期待下一次旅程 🌈</div></div>
   </div>
 </section>
 
@@ -1054,6 +1190,17 @@ td strong { color: var(--accent); }
 
   <div class="tip-box">
     <p><strong>住宿策略：</strong>篁岭晒秋美宿、宏村月沼边民宿、黄山山顶（可选）值得住好，其他地方选经济型省钱。</p>
+  </div>
+
+  <!-- Couple Tips -->
+  <div class="memory-card">
+    <div class="memory-title"><span class="icon">✨</span> 情侣住宿甜蜜提示</div>
+    <div class="memory-content">
+      <p>🌟 篁岭山上民宿：夜景晨景绝佳，和小许宝贝一起看日出，美好满分</p>
+      <p>🌟 宏村月沼边民宿：住村里免早门票，一起看月沼晨景倒影，甜蜜时刻</p>
+      <p>🌟 黄山山顶北海宾馆：看日出必备，一起迎接第一缕阳光</p>
+      <p>🌟 西溪南临溪民宿：现实版绿野仙踪，牵手漫步枫杨林</p>
+    </div>
   </div>
 
   <h3 class="subsection-title">🏡 西溪南（推荐住2-3晚）</h3>
@@ -1213,6 +1360,18 @@ td strong { color: var(--accent); }
 <section class="section" id="checklist">
   <h2 class="section-title"><span class="icon">📋</span> 行李清单</h2>
 
+  <!-- Couple Packing Tips -->
+  <div class="memory-card">
+    <div class="memory-title"><span class="icon">✨</span> 情侣专属行李提示</div>
+    <div class="memory-content">
+      <p>🌟 带上情侣装，一起拍照更有趣</p>
+      <p>🌟 准备好相机/手机，记录每一个甜蜜瞬间</p>
+      <p>🌟 带上小许宝贝喜欢的零食和饮料</p>
+      <p>🌟 防晒霜要准备两份，照顾好彼此</p>
+      <p>🌟 带上一份小惊喜，在旅途中给宝贝准备</p>
+    </div>
+  </div>
+
   <div class="card-grid">
     <div class="card">
       <h3>必备证件</h3>
@@ -1343,6 +1502,19 @@ td strong { color: var(--accent); }
 <!-- ==================== SECTION 11: 实用贴士 ==================== -->
 <section class="section" id="tips">
   <h2 class="section-title"><span class="icon">💡</span> 实用贴士</h2>
+
+  <!-- Couple Special Tips -->
+  <div class="memory-card">
+    <div class="memory-title"><span class="icon">✨</span> 情侣旅行甜蜜贴士</div>
+    <div class="memory-content">
+      <p>🌟 旅途中多拍照，但也要记得放下相机牵手漫步</p>
+      <p>🌟 黄山日出是情侣必体验，山顶住北海宾馆</p>
+      <p>🌟 篁岭山上民宿夜景超赞，和宝贝一起看</p>
+      <p>🌟 宏村月沼晨景倒影，是最美的合影地点</p>
+      <p>🌟 每天留一点时间静静相处，比赶景点更重要</p>
+      <p>🌟 小许宝贝开心最重要，行程可以随时调整</p>
+    </div>
+  </div>
 
   <div class="card-grid">
     <div class="card">
@@ -1476,6 +1648,19 @@ td strong { color: var(--accent); }
 <section class="section" id="highlights">
   <h2 class="section-title"><span class="icon">⭐</span> 行程亮点总结</h2>
 
+  <!-- Couple Highlights -->
+  <div class="memory-card">
+    <div class="memory-title"><span class="icon">✨</span> 和小许宝贝的甜蜜亮点</div>
+    <div class="memory-content">
+      <p>🌟 黄山山顶一起看日出云海，见证我们的美好时刻</p>
+      <p>🌟 宏村月沼边牵手漫步，感受画里乡村的诗意</p>
+      <p>🌟 篁岭梯田夜景晨景，入住山上民宿独享美景</p>
+      <p>🌟 景德镇一起体验陶瓷制作，创造属于我们的纪念品</p>
+      <p>🌟 西溪南枫杨林漫步，现实版绿野仙踪的美好</p>
+      <p>🌟 每一个日落和黄昏，都是我们旅途的美好见证</p>
+    </div>
+  </div>
+
   <div class="table-wrap">
     <table>
       <thead>
@@ -1501,10 +1686,14 @@ td strong { color: var(--accent); }
 
 <!-- Footer -->
 <div class="footer">
-  <div class="wish">祝你毕业旅行愉快！</div>
+  <div class="wish">✨ 和小许宝贝的毕业旅行愉快！</div>
   <p>此规划可根据实际天气和心情灵活调整，重点是放松和享受旅途</p>
   <p>行李放酒店，轻装出行，不用每天搬来搬去</p>
   <p style="margin-top:4px;">篁岭晒秋美宿、宏村月沼边民宿值得住好，其他地方选经济型</p>
+  <p style="margin-top:12px;font-size:0.92rem;color:var(--accent-soft);">
+    🌟 愿我们一起走过更多的山川湖海，留下更多美好的回忆<br>
+    🎉 期待和小许宝贝的下一次旅程！
+  </p>
 </div>
 
 </main>
